@@ -7,7 +7,7 @@ defaults:
     values:
       policy_languages: "ko,en,hi,bn,es,de,ja,id,vi,th"
   - scope:
-      path: brayne/terms
+      path: brayne
     values:
       policy_languages: "ko,en,hi,fr,es,ja,zh-Hans"
 exclude:

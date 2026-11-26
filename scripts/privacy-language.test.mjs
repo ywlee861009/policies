@@ -5,11 +5,11 @@ import vm from "node:vm";
 
 const source = readFileSync(new URL("../assets/js/privacy-language.js", import.meta.url), "utf8");
 const passingByLanguages = "ko,en,hi,bn,es,de,ja,id,vi,th".split(",");
-const brayneTermsLanguages = "ko,en,hi,fr,es,ja,zh-Hans".split(",");
+const brayneLanguages = "ko,en,hi,fr,es,ja,zh-Hans".split(",");
 
-function supportedLanguages(slug, section) {
+function supportedLanguages(slug) {
   if (slug === "passingby") return passingByLanguages;
-  if (slug === "brayne" && section === "terms") return brayneTermsLanguages;
+  if (slug === "brayne") return brayneLanguages;
   return ["ko", "en"];
 }
 
@@ -23,7 +23,7 @@ function redirect({ slug, section = "privacy", language, languages = [], query =
       querySelector: () => script ? {
         getAttribute: (name) => name === "data-policy-root"
           ? root ?? base
-          : supportedLanguages(slug, section).join(","),
+          : supportedLanguages(slug).join(","),
       } : null,
     },
     window: {
@@ -49,7 +49,7 @@ for (const [slug, section] of [
   ["idiom", "terms"],
 ]) {
   const base = `https://ywlee861009.github.io/policies/${slug}/${section}/`;
-  const supported = supportedLanguages(slug, section);
+  const supported = supportedLanguages(slug);
   test(`${slug}/${section}: supported browser languages open a translation with English as fallback`, () => {
     for (const [language, expected] of [["ko", "ko"], ["ko-KR", "ko"], ["KO-kr", "ko"], ["en-US", "en"],
       ["ja-JP", supported.includes("ja") ? "ja" : "en"], ["de", supported.includes("de") ? "de" : "en"],
@@ -108,24 +108,21 @@ test("missing routing metadata leaves the readable fallback untouched", () => {
 });
 
 
-test("Brayne terms distinguish Simplified Chinese from unsupported locales", () => {
-  const base = "https://ywlee861009.github.io/policies/brayne/terms/";
-  for (const language of ["zh", "zh-Hans", "zh-Hans-CN", "zh_CN", "zh-SG"]) {
-    assert.equal(redirect({ slug: "brayne", section: "terms", language }), `${base}zh-hans/`);
-  }
-  const query = "?lang=zh-Hans&source=app";
-  assert.equal(redirect({ slug: "brayne", section: "terms", language: "ko-KR", query, hash: "#contact" }),
-    `${base}zh-hans/${query}#contact`);
-  for (const language of ["zh-Hant", "zh-TW", "pt-BR"]) {
-    assert.equal(redirect({ slug: "brayne", section: "terms", language }), `${base}en/`);
-  }
-});
-
-test("Brayne privacy falls back to its published languages", () => {
-  const base = "https://ywlee861009.github.io/policies/brayne/privacy/";
-  for (const language of brayneTermsLanguages.slice(2)) {
-    assert.equal(redirect({ slug: "brayne", language }), `${base}en/`);
-    assert.equal(redirect({ slug: "brayne", language: "ko-KR", query: `?lang=${language}` }),
-      `${base}ko/?lang=${language}`);
-  }
-});
+for (const section of ["privacy", "terms"]) {
+  test(`brayne/${section}: all app languages are available with English as fallback`, () => {
+    const base = `https://ywlee861009.github.io/policies/brayne/${section}/`;
+    for (const lang of brayneLanguages) {
+      const slug = lang.toLowerCase();
+      assert.equal(redirect({ slug: "brayne", section, language: lang }), `${base}${slug}/`);
+      const query = `?lang=${lang}&source=app`;
+      assert.equal(redirect({ slug: "brayne", section, language: "ko-KR", query, hash: "#contact" }),
+        `${base}${slug}/${query}#contact`);
+    }
+    for (const language of ["zh", "zh-Hans-CN", "zh_CN", "zh-SG"]) {
+      assert.equal(redirect({ slug: "brayne", section, language }), `${base}zh-hans/`);
+    }
+    for (const language of ["zh-Hant", "zh-TW", "pt-BR"]) {
+      assert.equal(redirect({ slug: "brayne", section, language }), `${base}en/`);
+    }
+  });
+}

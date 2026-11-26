@@ -1,0 +1,6 @@
+{%- assign source = include.root | append: 'index.md' -%}
+{%- assign gateway = site.pages | where: 'path', source | first -%}
+{%- assign tags = gateway.policy_languages | default: 'ko,en' | split: ',' -%}
+<a href="{{ include.root | relative_url }}">자동 선택 / Auto</a>
+{%- for tag in tags %} · <a href="{{ include.root | append: tag | downcase | append: '/' | relative_url }}" hreflang="{{ tag }}" lang="{{ tag }}">{{ site.data.policy_ui[tag].name }}</a>
+{%- endfor -%}
