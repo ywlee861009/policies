@@ -15,7 +15,8 @@
 {% seo %}
     {% if page.policy_root %}
     {% for tag in language_tags %}
-    <link rel="alternate" hreflang="{{ tag }}" href="{{ page.policy_root | append: tag | append: '/' | absolute_url }}">
+    {% assign locale_path = tag | downcase %}
+    <link rel="alternate" hreflang="{{ tag }}" href="{{ page.policy_root | append: locale_path | append: '/' | absolute_url }}">
     {% endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ page.policy_root | absolute_url }}">
     {% endif %}
@@ -41,7 +42,8 @@
       {% if page.policy_root %}
       <nav class="policy-languages" aria-label="{{ ui.select }}">
         {% for tag in language_tags %}
-        <a href="{{ page.policy_root | append: tag | append: '/' | relative_url }}" hreflang="{{ tag }}" lang="{{ tag }}"{% if page_lang == tag and page.auto_language != true %} aria-current="page"{% endif %}>{{ site.data.policy_ui[tag].name }}</a>
+        {% assign locale_path = tag | downcase %}
+        <a href="{{ page.policy_root | append: locale_path | append: '/' | relative_url }}" hreflang="{{ tag }}" lang="{{ tag }}"{% if page_lang == tag and page.auto_language != true %} aria-current="page"{% endif %}>{{ site.data.policy_ui[tag].name }}</a>
         {% endfor %}
       </nav>
       {% endif %}

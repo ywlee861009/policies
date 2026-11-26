@@ -6,12 +6,18 @@
 
   var root = script.getAttribute("data-policy-root");
   if (!root) return;
-  var supported = (script.getAttribute("data-policy-languages") || "ko,en").split(",");
+  var supported = (script.getAttribute("data-policy-languages") || "ko,en").toLowerCase().split(",");
 
   function match(value) {
-    var tag = (value || "").toLowerCase().split(/[-_]/)[0];
-    if (tag === "in") tag = "id";
-    return supported.indexOf(tag) === -1 ? null : tag;
+    var tag = (value || "").trim().toLowerCase().replace(/_/g, "-");
+    if (tag === "zh" || tag === "zh-cn" || tag === "zh-sg") tag = "zh-hans";
+    if (tag === "in" || tag.indexOf("in-") === 0) tag = "id" + tag.slice(2);
+    while (tag) {
+      if (supported.indexOf(tag) !== -1) return tag;
+      var separator = tag.lastIndexOf("-");
+      tag = separator === -1 ? "" : tag.slice(0, separator);
+    }
+    return null;
   }
 
   // Explicit app language takes priority over the browser's primary language.

@@ -8,3 +8,5 @@ ja: { name: "日本語", select: "言語選択", studio: "Kero Studio のポリ�
 id: { name: "Bahasa Indonesia", select: "Pilihan bahasa", studio: "Kebijakan Kero Studio" }
 vi: { name: "Tiếng Việt", select: "Chọn ngôn ngữ", studio: "Chính sách của Kero Studio" }
 th: { name: "ไทย", select: "เลือกภาษา", studio: "นโยบายของ Kero Studio" }
+fr: { name: "Français", select: "Choix de la langue", studio: "Politiques de Kero Studio" }
+zh-Hans: { name: "简体中文", select: "选择语言", studio: "Kero Studio 政策" }
