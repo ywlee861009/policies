@@ -1,0 +1,10 @@
+ko: { name: "한국어", select: "언어 선택", studio: "케로스튜디오 정책" }
+en: { name: "English", select: "Language selection", studio: "Kero Studio Policies" }
+hi: { name: "हिन्दी", select: "भाषा चुनें", studio: "Kero Studio की नीतियाँ" }
+bn: { name: "বাংলা", select: "ভাষা নির্বাচন", studio: "Kero Studio-এর নীতিমালা" }
+es: { name: "Español", select: "Selección de idioma", studio: "Políticas de Kero Studio" }
+de: { name: "Deutsch", select: "Sprachauswahl", studio: "Richtlinien von Kero Studio" }
+ja: { name: "日本語", select: "言語選択", studio: "Kero Studio のポリシー" }
+id: { name: "Bahasa Indonesia", select: "Pilihan bahasa", studio: "Kebijakan Kero Studio" }
+vi: { name: "Tiếng Việt", select: "Chọn ngôn ngữ", studio: "Chính sách của Kero Studio" }
+th: { name: "ไทย", select: "เลือกภาษา", studio: "นโยบายของ Kero Studio" }

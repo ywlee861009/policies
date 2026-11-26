@@ -1,6 +1,11 @@
 title: 케로스튜디오 정책
 description: 케로스튜디오 앱·게임의 개인정보 처리방침과 이용약관
 lang: ko
+defaults:
+  - scope:
+      path: passingby
+    values:
+      policy_languages: "ko,en,hi,bn,es,de,ja,id,vi,th"
 exclude:
   - README.md
   - scripts

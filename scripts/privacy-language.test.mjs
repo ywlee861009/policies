@@ -4,6 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("../assets/js/privacy-language.js", import.meta.url), "utf8");
+const passingByLanguages = "ko,en,hi,bn,es,de,ja,id,vi,th".split(",");
 
 function redirect({ slug, section = "privacy", language, languages = [], query = "", hash = "", root, script = true }) {
   let destination;
@@ -12,7 +13,11 @@ function redirect({ slug, section = "privacy", language, languages = [], query =
     URL,
     navigator: { language, languages },
     document: {
-      querySelector: () => script ? { getAttribute: () => root ?? base } : null,
+      querySelector: () => script ? {
+        getAttribute: (name) => name === "data-policy-root"
+          ? root ?? base
+          : slug === "passingby" ? passingByLanguages.join(",") : null,
+      } : null,
     },
     window: {
       location: {
@@ -37,8 +42,10 @@ for (const [slug, section] of [
   ["idiom", "terms"],
 ]) {
   const base = `https://ywlee861009.github.io/policies/${slug}/${section}/`;
-  test(`${slug}/${section}: Korean primary language opens Korean; all other primary languages open English`, () => {
-    for (const [language, expected] of [["ko", "ko"], ["ko-KR", "ko"], ["KO-kr", "ko"], ["en-US", "en"], ["ja-JP", "en"], ["de", "en"], ["", "en"], [undefined, "en"]]) {
+  test(`${slug}/${section}: supported browser languages open a translation with English as fallback`, () => {
+    for (const [language, expected] of [["ko", "ko"], ["ko-KR", "ko"], ["KO-kr", "ko"], ["en-US", "en"],
+      ["ja-JP", slug === "passingby" ? "ja" : "en"], ["de", slug === "passingby" ? "de" : "en"],
+      ["fr-FR", "en"], ["", "en"], [undefined, "en"]]) {
       assert.equal(redirect({ slug, section, language }), `${base}${expected}/`);
     }
     assert.match(redirect({ slug, section, language: "en-US", languages: ["en-US", "ko-KR"] }), /\/en\/$/);
@@ -51,7 +58,8 @@ for (const [slug, section] of [
       const hash = "#contact";
       assert.equal(redirect({ slug, section, language, query, hash }), `${base}${requested}/${query}${hash}`);
     }
-    assert.match(redirect({ slug, section, language: "ja-JP", query: "?lang=fr" }), /\/en\/\?lang=fr$/);
+    assert.equal(redirect({ slug, section, language: "ja-JP", query: "?lang=fr" }),
+      `${base}${slug === "passingby" ? "ja" : "en"}/?lang=fr`);
   });
 
   test(`${slug}/${section}: automatic routing is confined to the gateway`, () => {
@@ -60,7 +68,7 @@ for (const [slug, section] of [
     assert.match(gateway, /auto_language: true/);
     assert.ok(gateway.includes(`policy_root: /${slug}/${section}/`));
     assert.ok(gateway.includes(`english_source: ${slug}/${section}/en/index.md`));
-    for (const lang of ["ko", "en"]) {
+    for (const lang of slug === "passingby" ? passingByLanguages : ["ko", "en"]) {
       const page = readFileSync(new URL(`../${slug}/${section}/${lang}/index.md`, import.meta.url), "utf8");
       assert.ok(page.includes(`lang: ${lang}`));
       assert.ok(page.includes(`policy_root: /${slug}/${section}/`));
@@ -68,6 +76,20 @@ for (const [slug, section] of [
       assert.doesNotMatch(page, /auto_language: true/);
       assert.match(page, /\n# /);
     }
+  });
+}
+
+for (const section of ["privacy", "terms"]) {
+  test(`passingby/${section}: all app languages take priority over browser preferences`, () => {
+    const base = `https://ywlee861009.github.io/policies/passingby/${section}/`;
+    for (const lang of passingByLanguages) {
+      const query = `?lang=${lang}&source=app`;
+      const hash = "#contact";
+      assert.equal(redirect({ slug: "passingby", section, language: "fr-FR", query, hash }),
+        `${base}${lang}/${query}${hash}`);
+    }
+    assert.equal(redirect({ slug: "passingby", section, language: "en-US", query: "?lang=in-ID" }),
+      `${base}id/?lang=in-ID`);
   });
 }
 

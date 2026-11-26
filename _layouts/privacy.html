@@ -4,6 +4,8 @@
   Markdown remains the source; GitHub Pages renders it through this Jekyll layout.
 {%- endcomment -%}
 {%- assign page_lang = page.lang | default: site.lang | default: "ko" -%}
+{%- assign language_tags = page.policy_languages | default: "ko,en" | split: "," -%}
+{%- assign ui = site.data.policy_ui[page_lang] | default: site.data.policy_ui.en -%}
 <html lang="{{ page_lang }}">
   <head>
     <meta charset="UTF-8">
@@ -12,12 +14,13 @@
     <meta name="referrer" content="no-referrer">
 {% seo %}
     {% if page.policy_root %}
-    <link rel="alternate" hreflang="ko" href="{{ page.policy_root | append: 'ko/' | absolute_url }}">
-    <link rel="alternate" hreflang="en" href="{{ page.policy_root | append: 'en/' | absolute_url }}">
+    {% for tag in language_tags %}
+    <link rel="alternate" hreflang="{{ tag }}" href="{{ page.policy_root | append: tag | append: '/' | absolute_url }}">
+    {% endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ page.policy_root | absolute_url }}">
     {% endif %}
     {% if page.auto_language %}
-    <script defer src="{{ '/assets/js/privacy-language.js' | relative_url }}" data-policy-root="{{ page.policy_root | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/privacy-language.js' | relative_url }}" data-policy-root="{{ page.policy_root | relative_url }}" data-policy-languages="{{ language_tags | join: ',' }}"></script>
     {% endif %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <style>
@@ -33,12 +36,13 @@
   <body>
     <main class="container-lg px-3 my-5 markdown-body">
       {% if site.title and site.title != page.title %}
-      <h1><a href="{{ "/" | absolute_url }}">{% if page_lang == "en" %}Kero Studio Policies{% else %}{{ site.title }}{% endif %}</a></h1>
+      <h1><a href="{{ "/" | absolute_url }}">{{ ui.studio }}</a></h1>
       {% endif %}
       {% if page.policy_root %}
-      <nav class="policy-languages" aria-label="{% if page_lang == 'ko' %}언어 선택{% else %}Language selection{% endif %}">
-        <a href="{{ page.policy_root | append: 'ko/' | relative_url }}" hreflang="ko" lang="ko"{% if page_lang == 'ko' and page.auto_language != true %} aria-current="page"{% endif %}>한국어</a>
-        <a href="{{ page.policy_root | append: 'en/' | relative_url }}" hreflang="en" lang="en"{% if page_lang == 'en' and page.auto_language != true %} aria-current="page"{% endif %}>English</a>
+      <nav class="policy-languages" aria-label="{{ ui.select }}">
+        {% for tag in language_tags %}
+        <a href="{{ page.policy_root | append: tag | append: '/' | relative_url }}" hreflang="{{ tag }}" lang="{{ tag }}"{% if page_lang == tag and page.auto_language != true %} aria-current="page"{% endif %}>{{ site.data.policy_ui[tag].name }}</a>
+        {% endfor %}
       </nav>
       {% endif %}
       {{ content }}
