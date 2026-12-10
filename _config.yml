@@ -10,6 +10,10 @@ defaults:
       path: brayne
     values:
       policy_languages: "ko,en,hi,fr,es,ja,zh-Hans"
+  - scope:
+      path: adeline
+    values:
+      policy_languages: "ko,en,hi,fr,es,ja,zh-Hans"
 exclude:
   - README.md
   - scripts

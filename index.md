@@ -9,7 +9,7 @@ title: 케로스튜디오 정책
 | 앱 | 플랫폼 | 개인정보 처리방침 | 이용약관 |
 |---|---|---|---|
 | 트리니티: 영웅 원정대 (Trinity: Hero Expedition / BRAYNE) | Android | {% include policy-links.html root="brayne/privacy/" %} | {% include policy-links.html root="brayne/terms/" %} |
-| 아델린의 작은 가게 (Adeline's Little Shop) | Android | {% include policy-links.html root="adeline/privacy/" %} | {% include policy-links.html root="adeline/terms/" %} |
+| 아델린의 작은 가게 (Adeline's Little Shop) | Android · 웹 | {% include policy-links.html root="adeline/privacy/" %} | {% include policy-links.html root="adeline/terms/" %} |
 | Passing By | Android (출시 준비) | {% include policy-links.html root="passingby/privacy/" %} | {% include policy-links.html root="passingby/terms/" %} |
 | Cubie | Android | {% include policy-links.html root="cubie/privacy/" %} | {% include policy-links.html root="cubie/terms/" %} |
 | DoIt! 사자성어 | Android | {% include policy-links.html root="idiom/privacy/" %} | {% include policy-links.html root="idiom/terms/" %} |

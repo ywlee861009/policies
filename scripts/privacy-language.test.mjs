@@ -5,11 +5,11 @@ import vm from "node:vm";
 
 const source = readFileSync(new URL("../assets/js/privacy-language.js", import.meta.url), "utf8");
 const passingByLanguages = "ko,en,hi,bn,es,de,ja,id,vi,th".split(",");
-const brayneLanguages = "ko,en,hi,fr,es,ja,zh-Hans".split(",");
+const sevenLanguages = "ko,en,hi,fr,es,ja,zh-Hans".split(",");
 
 function supportedLanguages(slug) {
   if (slug === "passingby") return passingByLanguages;
-  if (slug === "brayne") return brayneLanguages;
+  if (slug === "brayne" || slug === "adeline") return sevenLanguages;
   return ["ko", "en"];
 }
 
@@ -107,22 +107,23 @@ test("missing routing metadata leaves the readable fallback untouched", () => {
   assert.equal(redirect({ slug: "adeline", language: "ko", root: "" }), undefined);
 });
 
-
-for (const section of ["privacy", "terms"]) {
-  test(`brayne/${section}: all app languages are available with English as fallback`, () => {
-    const base = `https://ywlee861009.github.io/policies/brayne/${section}/`;
-    for (const lang of brayneLanguages) {
-      const slug = lang.toLowerCase();
-      assert.equal(redirect({ slug: "brayne", section, language: lang }), `${base}${slug}/`);
-      const query = `?lang=${lang}&source=app`;
-      assert.equal(redirect({ slug: "brayne", section, language: "ko-KR", query, hash: "#contact" }),
-        `${base}${slug}/${query}#contact`);
-    }
-    for (const language of ["zh", "zh-Hans-CN", "zh_CN", "zh-SG"]) {
-      assert.equal(redirect({ slug: "brayne", section, language }), `${base}zh-hans/`);
-    }
-    for (const language of ["zh-Hant", "zh-TW", "pt-BR"]) {
-      assert.equal(redirect({ slug: "brayne", section, language }), `${base}en/`);
-    }
-  });
+for (const app of ["adeline", "brayne"]) {
+  for (const section of ["privacy", "terms"]) {
+    test(`${app}/${section}: all app languages are available with English as fallback`, () => {
+      const base = `https://ywlee861009.github.io/policies/${app}/${section}/`;
+      for (const lang of sevenLanguages) {
+        const slug = lang.toLowerCase();
+        assert.equal(redirect({ slug: app, section, language: lang }), `${base}${slug}/`);
+        const query = `?lang=${lang}&source=app`;
+        assert.equal(redirect({ slug: app, section, language: "ko-KR", query, hash: "#contact" }),
+          `${base}${slug}/${query}#contact`);
+      }
+      for (const language of ["zh", "zh-Hans-CN", "zh_CN", "zh-SG"]) {
+        assert.equal(redirect({ slug: app, section, language }), `${base}zh-hans/`);
+      }
+      for (const language of ["zh-Hant", "zh-TW", "pt-BR"]) {
+        assert.equal(redirect({ slug: app, section, language }), `${base}en/`);
+      }
+    });
+  }
 }

@@ -29,8 +29,8 @@ https://ywlee861009.github.io/policies/brayne/terms/ 이다.
 
 아델린의 작은 가게의 Play Console 서비스 약관 URL은
 https://ywlee861009.github.io/policies/adeline/terms/ 이다.
-고정 한국어판은 `adeline/terms/ko/`, 영문판은 `adeline/terms/en/`이다.
-머지 플레이, 로컬 저장과 파일 백업, 선택형 보상 테스트 광고에 관한 앱 전용 약관이다.
+아델린의 개인정보 처리방침과 이용약관은 `ko`, `en`, `hi`, `fr`, `es`, `ja`, `zh-hans` 7개 언어로 제공한다.
+Android와 웹의 저장·백업, Android 보상 광고와 광고 ID, Google Play 업데이트를 설명한다.
 
 Passing By의 Play Console 서비스 약관 URL은
 https://ywlee861009.github.io/policies/passingby/terms/ 이다.
@@ -52,7 +52,7 @@ https://ywlee861009.github.io/policies/idiom/terms/ 이다.
 
 - Play Console에는 기존 `<slug>/privacy/` 주소 하나를 계속 등록한다.
 - 진입점은 지원되는 `?lang=` 값을 우선 적용하고, 다음으로 브라우저의 우선 언어를 확인한다. 지원 언어와 일치하는 값이 없으면 영어로 연다.
-- 지원 언어는 문서 경로별로 `_config.yml`에서 정한다. Passing By의 두 문서는 10개 언어를 지원하고, 브레인의 두 문서는 7개 언어를 지원한다. 기본값은 한국어·영어다. 앱 목록의 링크도 각 문서의 지원 언어에서 생성한다.
+- 지원 언어는 문서 경로별로 `_config.yml`에서 정한다. Passing By의 두 문서는 10개 언어를 지원하고, 브레인과 아델린의 두 문서는 각각 7개 언어를 지원한다. 기본값은 한국어·영어다. 앱 목록의 링크도 각 문서의 지원 언어에서 생성한다.
 - 각 언어별 주소에서는 상단의 언어 링크를 사용해 직접 이동한다.
 - JavaScript가 꺼져 있거나 로드되지 않아도 진입점에서 영어 전문과 지원 언어 목록을 읽을 수 있다. 영어 본문은 `en/index.md`에서 가져온다.
 - 언어 선택에는 쿠키, 로컬 저장소, 외부 스크립트 또는 추가 네트워크 서비스를 사용하지 않는다. 기존 URL의 쿼리와 섹션 주소(`#…`)는 이동 시 유지한다.
