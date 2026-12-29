@@ -9,7 +9,7 @@ const sevenLanguages = "ko,en,hi,fr,es,ja,zh-Hans".split(",");
 
 function supportedLanguages(slug) {
   if (slug === "passingby") return passingByLanguages;
-  if (slug === "brayne" || slug === "adeline") return sevenLanguages;
+  if (slug === "reverence" || slug === "brayne" || slug === "adeline") return sevenLanguages;
   return ["ko", "en"];
 }
 
@@ -37,6 +37,8 @@ function redirect({ slug, section = "privacy", language, languages = [], query =
 }
 
 for (const [slug, section] of [
+  ["reverence", "privacy"],
+  ["reverence", "terms"],
   ["adeline", "privacy"],
   ["adeline", "terms"],
   ["brayne", "privacy"],
@@ -107,7 +109,7 @@ test("missing routing metadata leaves the readable fallback untouched", () => {
   assert.equal(redirect({ slug: "adeline", language: "ko", root: "" }), undefined);
 });
 
-for (const app of ["adeline", "brayne"]) {
+for (const app of ["adeline", "brayne", "reverence"]) {
   for (const section of ["privacy", "terms"]) {
     test(`${app}/${section}: all app languages are available with English as fallback`, () => {
       const base = `https://ywlee861009.github.io/policies/${app}/${section}/`;
@@ -127,3 +129,18 @@ for (const app of ["adeline", "brayne"]) {
     });
   }
 }
+
+test("Tongtong translations link to the matching document and describe both Firebase services", () => {
+  for (const tag of sevenLanguages) {
+    const lang = tag.toLowerCase();
+    for (const section of ["privacy", "terms"]) {
+      const page = readFileSync(new URL(`../reverence/${section}/${lang}/index.md`, import.meta.url), "utf8");
+      const other = section === "privacy" ? "terms" : "privacy";
+      assert.ok(page.includes(`https://ywlee861009.github.io/policies/reverence/${other}/${lang}/`));
+      assert.ok(page.includes("com.kero.reverence") && page.includes("mailto:ywlee861009@gmail.com"));
+      if (section === "privacy") {
+        assert.ok(page.includes("Google Analytics") && page.includes("Firebase Crashlytics"));
+      }
+    }
+  }
+});
