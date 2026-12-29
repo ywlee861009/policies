@@ -21,6 +21,7 @@ policy_root: /reverence/privacy/
 
 - **本地保存** — 设备保存当前球洞、各洞最佳杆数、音效、振动和收集偏好。清除应用存储或卸载会删除本地记录。重装后恢复默认设置。
 - **改进操作和难度** — [Google Analytics](https://support.google.com/analytics/answer/7667196) for Firebase 处理会话、页面、尝试次数、用时、击球力度、方向、游戏内距离、障碍物碰撞、罚杆、星星、成绩、重试、设置和更新操作。可能包括应用实例 ID、设备型号、语言、系统和应用版本以及根据 IP 推算的大致地区。已关闭广告 ID 收集，不发送 GPS 位置或原始触摸坐标。
+- 开启游戏分析时，Google 的 [Firebase Remote Config](https://firebase.google.com/docs/android/play-data-disclosure#remote-config) 用于调整上报击球详情的安装实例比例。初始比例为全部。抽样随机数仅保存在设备上，我们不制作回放。获取配置时会处理 Firebase 安装 ID、国家和语言代码、时区、平台、系统和 SDK 版本、应用 ID 及软件包名称。关闭分析不会自动删除安装 ID。该 ID 将保留至运营方通过 API 申请删除，并在申请后 180 天内从生产和备份系统删除。
 - **故障诊断** — [Firebase Crashlytics](https://firebase.google.com/support/privacy) 使用错误类型和时间、调用栈、部分原生转储数据、安装标识符、设备和版本信息、页面、球洞、杆数以及分析开启时记录的近期事件，排查崩溃、无响应、存档及脚本错误。
 - Google Play 负责更新。打开文档时，[GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) 可能处理 IP 等网络请求信息。我们使用来信地址和邮件内容回复咨询。
 

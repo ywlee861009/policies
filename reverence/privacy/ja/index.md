@@ -21,6 +21,7 @@ Firebase の両項目は初期設定でオンです。**設定（설정）→ �
 
 - **端末保存** — 現在のホール、各ホールのベストスコア、音、振動、収集設定を保存します。データの消去やアンインストールで端末の記録は消え、再インストール時に初期設定に戻ります。
 - **操作性と難易度の改善** — [Google Analytics](https://support.google.com/analytics/answer/7667196) for Firebase がセッション、画面、挑戦回数、時間、ショットの強さ・方向・ゲーム内距離、障害物との接触、罰打、星、記録、再挑戦、設定・更新操作を処理します。アプリのインスタンス ID、機種、言語、OS・アプリのバージョン、IP から推定した地域を含む場合があります。広告 ID の収集は無効で、GPS 位置やタッチ座標は送りません。
+- プレイ分析が有効な場合、Google の [Firebase Remote Config](https://firebase.google.com/docs/android/play-data-disclosure#remote-config) でショットの詳細を送る割合を調整します。初期値は全件です。抽選用の乱数は端末だけに保存し、リプレイは作成しません。設定取得時に Firebase インストール ID、国・言語コード、時間帯、プラットフォーム・OS・SDK のバージョン、アプリ ID、パッケージ名を処理します。分析をオフにしてもインストール ID は削除されません。運営者が API で削除を要求するまで保管され、要求後180日以内に本番環境とバックアップから削除されます。
 - **障害調査** — [Firebase Crashlytics](https://firebase.google.com/support/privacy) がクラッシュ、応答停止、保存・スクリプトエラーの種類と時刻、スタック、ネイティブダンプの一部、インストール ID、端末・バージョン情報、画面、ホール、打数、分析中の直前のイベントを処理します。
 - 更新には Google Play を使います。文書を開くと [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) が IP 等のリクエスト情報を処理することがあります。お問い合わせのメールアドレスと内容は回答に使います。
 

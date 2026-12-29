@@ -23,6 +23,7 @@ policy_root: /reverence/privacy/
 
 - **기기 저장** — 이어할 홀, 홀별 최저 타수, 효과음·진동 및 수집 설정을 기기에 보관합니다. 앱 저장공간을 지우거나 제거하면 로컬 기록이 사라집니다. 다시 설치하면 수집 설정도 기본값으로 돌아갑니다.
 - **플레이 분석** — 난이도와 조작을 개선하기 위해 [Google Analytics](https://support.google.com/analytics/answer/7667196) for Firebase가 실행·세션, 화면 이동, 홀별 시도와 소요 시간, 샷 세기·방향·게임 내 거리, 장치 접촉, 벌타, 별·기록, 재시도, 설정 및 업데이트 동작을 처리합니다. 앱 인스턴스 식별자, 기기 모델·언어, OS·앱 버전, IP에서 추정한 대략적인 지역이 포함될 수 있습니다. 광고 ID 수집을 끄고 GPS 위치와 원본 터치 좌표를 보내지 않습니다.
+- 플레이 분석이 켜져 있으면 Google의 [Firebase Remote Config](https://firebase.google.com/docs/android/play-data-disclosure#remote-config)로 상세 샷을 기록할 비율을 조절합니다. 초기에는 전체가 대상입니다. 표본 선정용 난수는 기기에만 저장하고 리플레이는 만들지 않습니다. 설정 요청 시 Firebase 설치 ID, 국가·언어 코드, 시간대, 플랫폼·OS·SDK 버전, 앱 ID와 패키지명이 처리됩니다. 분석을 꺼도 설치 ID는 자동 삭제되지 않습니다. 운영자가 API로 삭제를 요청할 때까지 보관되며 요청 후 180일 이내에 운영 및 백업 시스템에서 삭제됩니다.
 - **오류 보고** — [Firebase Crashlytics](https://firebase.google.com/support/privacy)는 충돌, 응답 없음, 저장·스크립트 오류를 진단하기 위해 오류 유형·시각, 호출 스택과 네이티브 덤프 일부, 설치 식별자, 기기·버전 정보, 화면·홀·타수와 분석이 켜진 동안의 직전 이벤트를 처리합니다.
 - **외부 서비스** — 업데이트 확인과 설치에는 Google Play가 사용됩니다. 문서를 열면 [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)가 IP 주소 등 웹 요청 정보를 처리할 수 있습니다. 이메일 문의 시 답변에 필요한 발신 주소와 문의 내용만 처리합니다.
 

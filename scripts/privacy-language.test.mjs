@@ -130,7 +130,7 @@ for (const app of ["adeline", "brayne", "reverence"]) {
   }
 }
 
-test("Tongtong translations link to the matching document and describe both Firebase services", () => {
+test("Tongtong translations link to the matching document and describe Firebase services", () => {
   for (const tag of sevenLanguages) {
     const lang = tag.toLowerCase();
     for (const section of ["privacy", "terms"]) {
@@ -140,6 +140,7 @@ test("Tongtong translations link to the matching document and describe both Fire
       assert.ok(page.includes("com.kero.reverence") && page.includes("mailto:ywlee861009@gmail.com"));
       if (section === "privacy") {
         assert.ok(page.includes("Google Analytics") && page.includes("Firebase Crashlytics"));
+        assert.ok(page.includes("Firebase Remote Config"));
       }
     }
   }
