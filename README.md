@@ -1,6 +1,6 @@
 # policies
 
-케로스튜디오 앱·게임의 개인정보 처리방침과 이용약관을 GitHub Pages로 공개하는 저장소다.
+케로스튜디오 공식 홈페이지와 앱별 정책 문서를 GitHub Pages로 공개한다.
 공개 주소: https://ywlee861009.github.io/policies/
 
 ## 구조
@@ -12,7 +12,9 @@
 <slug>/terms/index.md        이용약관 언어 자동 선택 진입점 (게시한 앱만)
 <slug>/terms/ko/index.md     한국어 이용약관 (기준 문서)
 <slug>/terms/en/index.md     영문 이용약관
-index.md                     앱 목록
+index.html                   게임과 앱 소개, 스튜디오, 고객지원 (한국어·영어)
+assets/studio/               홈페이지 전용 스타일, 동작, 이미지
+documents/index.md           언어별 정책 문서 목록
 ```
 
 | 앱 | slug | 처리방침 주소 (언어 자동 선택) |
@@ -23,6 +25,8 @@ index.md                     앱 목록
 | Passing By (`com.kero.passingby`) | `passingby` | https://ywlee861009.github.io/policies/passingby/privacy/ (영문 `en/`) |
 | Cubie (`com.kero.cubie`) | `cubie` | https://ywlee861009.github.io/policies/cubie/privacy/ (영문 `en/`) |
 | DoIt! 사자성어 (`com.kero.idiom`) | `idiom` | https://ywlee861009.github.io/policies/idiom/privacy/ (영문 `en/`) |
+
+홈페이지는 브라우저 언어를 사용하며 `?lang=ko` 또는 `?lang=en`으로 지정할 수 있다. 게임 소개에는 각 작품의 아트와 Google Play 등록 이미지를 사용한다. 한국어 전용 사자성어 자료와 글자가 없는 통통 스크린샷은 양쪽 언어에서 함께 쓴다.
 
 통통의 게임 소개 페이지는 https://ywlee861009.github.io/policies/reverence/ 이다. `reverence/index.html`, `game.js`, `game.css`, `images/`로 구성되며 브라우저 언어를 따르거나 `?lang=ko`처럼 언어를 지정할 수 있다.
 통통의 이용약관은 https://ywlee861009.github.io/policies/reverence/terms/ 이다.
@@ -72,7 +76,7 @@ https://ywlee861009.github.io/policies/idiom/terms/ 이다.
 2. **slug는 앱 ID(패키지명)의 마지막 단어로 짓는다.** 앱 제목은 바뀌지만 앱 ID는 스토어 게시 후 바꿀 수 없다.
 3. **SDK를 넣거나 빼면 같은 날 함께 고친다.** 그 앱의 한국어·영문 처리방침, Play Console 데이터 보안 양식,
    처리방침의 공고일·시행일과 변경 이력. 한국어판만 고치고 영문판을 빠뜨리지 않는다.
-4. **새 앱을 내면** 기존 앱 폴더를 복사해 그 앱이 쓰는 SDK 기준으로 고치고, `index.md` 목록과 이 README 표에
+4. **새 앱을 내면** 기존 앱 폴더를 복사해 그 앱이 쓰는 SDK 기준으로 고치고, `index.html` 소개, `documents/index.md` 목록과 이 README 표에
    한 줄을 추가한다.
 5. 이 저장소는 공개 저장소다. 공개 정책·약관과 그 게시에 필요한 파일 외의 메모·초안·내부 자료는 넣지 않는다.
 6. 이용약관을 변경하면 같은 날 한국어·영문, 공고일·시행일과 변경 이력을 함께 갱신한다. 앱의 실제 기능 및 소비자의 강행적 권리와 모순되는 내용을 넣지 않는다.
