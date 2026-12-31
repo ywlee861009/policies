@@ -24,6 +24,7 @@ index.md                     앱 목록
 | Cubie (`com.kero.cubie`) | `cubie` | https://ywlee861009.github.io/policies/cubie/privacy/ (영문 `en/`) |
 | DoIt! 사자성어 (`com.kero.idiom`) | `idiom` | https://ywlee861009.github.io/policies/idiom/privacy/ (영문 `en/`) |
 
+통통의 게임 소개 페이지는 https://ywlee861009.github.io/policies/reverence/ 이다. `reverence/index.html`, `game.js`, `game.css`, `images/`로 구성되며 브라우저 언어를 따르거나 `?lang=ko`처럼 언어를 지정할 수 있다.
 통통의 이용약관은 https://ywlee861009.github.io/policies/reverence/terms/ 이다.
 두 문서는 7개 언어를 지원하며 로컬 저장, Google Play 업데이트, Firebase Analytics와 Crashlytics 및 수집 설정을 설명한다.
 

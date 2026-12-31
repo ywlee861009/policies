@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 312 161">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff67c"/><stop offset=".52" stop-color="#ffdd30"/><stop offset="1" stop-color="#ffac0d"/>
+    </linearGradient>
+    <path id="letter" fill-rule="evenodd" d="M29 4H116Q125 4 125 12Q125 20 116 20H46V26H113Q121 26 121 33Q121 40 113 40H46V46H117Q126 46 126 54Q126 62 117 62H85V70H131Q141 70 141 79Q141 88 131 88H12Q2 88 2 79Q2 70 12 70H59V62H32Q20 62 20 51V15Q20 4 29 4ZM72 91C109 91 126 100 126 117S107 142 72 142 18 134 18 117 35 91 72 91ZM72 108C52 108 44 111 44 117S54 125 72 125 100 123 100 117 92 108 72 108Z"/>
+    <g id="tong" stroke-linejoin="round">
+      <use xlink:href="#letter" fill="white" stroke="white" stroke-width="14" transform="translate(0 5)"/>
+      <use xlink:href="#letter" stroke="white" stroke-width="14"/>
+      <use xlink:href="#letter" fill="#103f60" stroke="#103f60" stroke-width="6" transform="translate(0 5)"/>
+      <use xlink:href="#letter" fill="url(#gold)" stroke="#103f60" stroke-width="6" paint-order="stroke"/>
+      <path d="M27 15Q27 10 33 10H53M9 79H25M40 105Q46 101 54 101" stroke="#fffbc0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use xlink:href="#tong" transform="translate(11 5) rotate(-4 72 72)"/>
+  <use xlink:href="#tong" transform="translate(158 5) rotate(3 72 72)"/>
+</svg>

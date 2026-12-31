@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>통통 · 3D Mini Golf | Kero Studio</title>
+  <meta name="theme-color" content="#fffdf5">
+  <meta name="description" content="모모와 함께 알을 굴려 둥지까지! 통통의 섬과 친구들을 만나고 게임 화면을 둘러보세요.">
+  <meta property="og:title" content="통통 · TongTong 3D Mini Golf">
+  <meta property="og:description" content="모모와 함께 알을 굴려 둥지까지! Roll the egg home with Momo.">
+  <meta property="og:image" content="https://ywlee861009.github.io/policies/reverence/images/beach.webp">
+  <link rel="icon" href="images/icon.webp">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#ffbe21"/><path d="M20 2v4m0 28v4M2 20h4m28 0h4M7 7l3 3m20 20 3 3M7 33l3-3m20-20 3-3" stroke="#ff9e16" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top"><img src="images/icon.webp" width="46" height="46" alt=""><span data-copy="name">통통</span></a>
+      <a href="#screens" data-copy="gallery">게임 화면</a>
+      <a href="#support" data-copy="support">고객지원</a>
+      <label class="languages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <span id="current-lang">한국어</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg>
+        <select id="language" aria-label="언어">
+          <option value="ko">한국어</option><option value="en">English</option>
+          <option value="hi">हिन्दी</option><option value="fr">Français</option>
+          <option value="es">Español</option><option value="ja">日本語</option><option value="zh-hans">简体中文</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="scene" src="images/beach.webp" alt="" fetchpriority="high" width="1024" height="500">
+      <div class="wrap">
+        <div class="intro">
+          <h1>
+            <img class="wordmark" src="images/tong.svg" alt="통통" width="312" height="161">
+            <span class="latin" lang="en">TongTong</span>
+            <span class="subtitle">3D MINI GOLF</span>
+          </h1>
+          <p><strong data-copy="lead">모모와 함께 알을 굴려요!</strong> <span data-copy="tag">둥지에 도착하면 누가 깨어날까요?</span></p>
+          <a class="primary" href="#screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5Q5 1 9 3L21 10Q24 12 21 14L9 21Q5 23 5 19Z" fill="currentColor"/></svg><span data-copy="explore">플레이 화면 보기</span></a>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffdf5" d="M0 28 Q90 1 180 28T360 28T540 28T720 28T900 28T1080 28T1260 28T1440 28V62H0Z"/></svg>
+    </section>
+    <section id="screens" class="wrap">
+      <div class="row">
+        <h2><svg aria-hidden="true"><use href="#sun"/></svg><span data-copy="gallery">게임 화면</span></h2>
+        <div class="controls">
+          <button class="prev" aria-label="이전"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="next" aria-label="다음"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <p class="guide" data-copy="guide">화면을 당겨 방향과 힘을 정하고 손을 떼세요. 벽에 튕기거나 비밀 통로를 지나 알을 둥지까지 굴려 보세요.</p>
+      <div class="strip"></div>
+      <noscript><img width="280" src="images/01.webp" alt="통통"><img width="280" src="images/04.webp" alt="모모"></noscript>
+    </section>
+    <section id="support" class="wrap">
+      <div>
+        <h2 data-copy="support">고객지원</h2>
+        <p data-copy="help">게임에 대해 궁금한 점이 있으면 케로스튜디오에 메일을 보내주세요.</p>
+        <a class="email" href="mailto:ywlee861009@gmail.com?subject=TongTong"><svg aria-hidden="true"><use href="#mail"/></svg>ywlee861009@gmail.com</a>
+      </div>
+      <img src="images/island.webp" alt="" loading="lazy" width="840" height="630">
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© Kero Studio</small>
+    <a id="privacy" href="privacy/" data-copy="privacy">개인정보 처리방침</a>
+    <a id="terms" href="terms/" data-copy="terms">이용약관</a>
+  </footer>
+  <dialog aria-labelledby="caption">
+    <button class="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+    <button class="prev" aria-label="이전"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <figure><img id="full" alt="" width="720" height="1280"><figcaption id="caption" aria-live="polite"></figcaption></figure>
+    <button class="next" aria-label="다음"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </dialog>
+</body>
+</html>
